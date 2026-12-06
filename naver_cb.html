@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>네이버 연결 · QUICK OPS</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#fff;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;text-align:center;padding:20px;box-sizing:border-box}h2{margin:0 0 8px;font-size:22px}p{color:#cbd5e1;margin:0;line-height:1.6}</style></head>
+<body><div><h2 id="t">네이버 연결 중…</h2><p id="m">잠시만 기다려 주세요</p></div>
+<script>/* [r49] 퀵옵스 구인 홍보 — 네이버 로그인 돌아오는 곳: 받은 코드만 창고에 넘기고(열쇠 교환은 서버), 주소에서 바로 지움 */
+(function(){var q=new URLSearchParams(location.search),code=q.get('code'),st=q.get('state'),er=q.get('error_description')||q.get('error');
+history.replaceState(null,'',location.pathname);var t=document.getElementById('t'),m=document.getElementById('m');
+if(!code||!st){t.textContent='연결이 취소됐어요';m.textContent=(er?decodeURIComponent(er)+' · ':'')+'퀵옵스에서 다시 눌러주세요';return;}
+var U='https://czpinyfirgvkhdfnvkls.supabase.co',K='sb_publishable_pRqR_NjX5quStpY26IjHfw_YQAhtwoN';
+fetch(U+'/rest/v1/rpc/qo_cafe_naver_code',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_state:st,p_code:code})}).then(function(r){return r.json();}).then(function(ok){
+ if(ok===true){t.textContent='✅ 네이버 연결 완료';m.textContent='이 창은 닫아도 돼요. 퀵옵스에 몇 초 뒤 "연결됨"이 떠요.';setTimeout(function(){try{window.close();}catch(e){}},2500);}
+ else{t.textContent='연결 시간이 지났어요';m.textContent='퀵옵스에서 [네이버로 연결하기]를 다시 눌러주세요';}}).catch(function(){t.textContent='연결 오류';m.textContent='인터넷 연결을 확인하고 다시 눌러주세요';});})();
+</script></body></html>
